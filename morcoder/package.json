@@ -2,7 +2,7 @@
   "name": "morcoder",
   "displayName": "morcoder",
   "description": "A Morse code syntax highlighter.",
-  "version": "0.1.1",
+  "version": "x.x.wip",
   "publisher": "wispnet",
   "repository": {
     "type": "git",
@@ -47,8 +47,42 @@
     {
       "command": "morcoder.helloSam",
       "title": "Hello Morse"
-    }
+    },
+    {
+        "command": "morse.openPreview",
+        "title": "Morse: Open Translation Preview",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "morse.openSource",
+        "title": "Show Source",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "morse.toggleScrollSync",
+        "title": "Toggle Preview Scroll Synchronization",
+        "icon": "$(sync)"
+      }
+    ],
+  "menus": {
+    "editor/title": [
+      {
+       "command": "morse.openPreview",
+        "when": "editorLangId == morse",
+        "group": "navigation"
+      },
+              {
+          "command": "morse.toggleScrollSync",
+          "when": "activeWebviewPanelId == morsePreview",
+          "group": "navigation@1"
+        },
+        {
+          "command": "morse.openSource",
+          "when": "activeWebviewPanelId == morsePreview",
+          "group": "navigation@2"
+        }
     ]
+  }
   },
   "scripts": {
     "vscode:prepublish": "npm run package",

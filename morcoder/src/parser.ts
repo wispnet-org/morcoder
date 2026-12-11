@@ -84,45 +84,63 @@ export function parseMorse(document: vscode.TextDocument): MorseParseResult {
         }
 
         // Check word separators.
+                // Check word separators.
         for (let i = 0; i < code.length; i++) {
             if (code[i] !== "/") {
                 continue;
             }
 
             let previous = i - 1;
-
             while (previous >= 0 && /\s/.test(code[previous])) {
                 previous--;
             }
 
-            let next = i + 1;
+            // Find the end of this slash cluster (including slashes separated only by spaces)
+            let clusterEnd = i;
+            let lookahead = i + 1;
 
-            while (next < code.length && /\s/.test(code[next])) {
-                next++;
+            while (lookahead < code.length) {
+                if (/\s/.test(code[lookahead])) {
+                    lookahead++;
+                } else if (code[lookahead] === "/") {
+                    clusterEnd = lookahead;
+                    lookahead++;
+                } else {
+                    break;
+                }
             }
 
-            if (
-                previous < 0 ||
-                next >= code.length ||
-                code[previous] === "/" ||
-                code[next] === "/"
-            ) {
+            const hasMultipleSlashes = clusterEnd > i;
+            const isLeading = previous < 0;
+            const isTrailing = lookahead >= code.length;
+
+            if (isLeading || isTrailing || hasMultipleSlashes) {
+                // If it's a valid separator followed by extra slashes (e.g., ".- / // -..."),
+                // keep the first valid slash and only flag the extra ones.
+                const flagStart = (!isLeading && !isTrailing && hasMultipleSlashes)
+                    ? i + 1
+                    : i;
+
                 const range = new vscode.Range(
                     lineNumber,
-                    i,
+                    flagStart,
                     lineNumber,
-                    i + 1
+                    clusterEnd + 1
                 );
 
-                diagnostics.push(
-                    new vscode.Diagnostic(
-                        range,
-                        "Word separator must be between Morse characters.",
-                        vscode.DiagnosticSeverity.Warning
-                    )
+                const diagnostic = new vscode.Diagnostic(
+                    range,
+                    "Word separator must be between Morse characters.",
+                    vscode.DiagnosticSeverity.Information
                 );
+                diagnostic.code = "invalid-word-separator";
+                diagnostics.push(diagnostic);
             }
+
+            // Skip past the entire cluster so we don't flag the remaining slashes again
+            i = clusterEnd;
         }
+
 
         // Find Morse words.
         const wordPattern = /[.-]+(?:\s+[.-]+)*/g;

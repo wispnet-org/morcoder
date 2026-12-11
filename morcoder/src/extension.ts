@@ -2,6 +2,8 @@ import * as vscode from 'vscode';
 import { parseMorse } from './parser';
 // import { morseToCharacter } from './morse';
 import { decodeMorse } from './translator';
+import { MorseQuickFixProvider } from './quickFix';
+import { MorsePreviewManager } from './preview';
 import {
     initializeStatusBar,
     updateStatusBar,
@@ -93,8 +95,68 @@ export function activate(context: vscode.ExtensionContext) {
             }
         }
     })
+    
 );
 
+context.subscriptions.push(
+        vscode.languages.registerCodeActionsProvider(
+            "morse", // Make sure this matches the language ID in your package.json
+            new MorseQuickFixProvider(),
+            {
+                providedCodeActionKinds: MorseQuickFixProvider.providedCodeActionKinds
+            }
+        )
+    );
+    context.subscriptions.push(
+        vscode.commands.registerCommand('morse.openPreview', () => {
+            MorsePreviewManager.createOrShow(context);
+        })
+    );
+    context.subscriptions.push(
+        vscode.workspace.onDidChangeTextDocument((event) => {
+            if (event.document.languageId === 'morse') {
+                MorsePreviewManager.updateContent(event.document);
+            }
+        })
+    );
+    context.subscriptions.push(
+        vscode.window.onDidChangeActiveTextEditor((editor) => {
+            if (editor && editor.document.languageId === 'morse') {
+                MorsePreviewManager.updateContent(editor.document);
+            }
+        })
+    );
+        // Commands for the new preview title buttons
+    context.subscriptions.push(
+        vscode.commands.registerCommand('morse.openSource', () => {
+            MorsePreviewManager.openSource();
+        }),
+        vscode.commands.registerCommand('morse.toggleScrollSync', () => {
+            MorsePreviewManager.toggleScrollSync();
+        })
+    );
+
+    // Sync Editor Scroll for Preview
+    context.subscriptions.push(
+        vscode.window.onDidChangeTextEditorVisibleRanges((event) => {
+            if (event.textEditor.document.languageId === 'morse' && event.visibleRanges.length > 0) {
+                const topVisibleLine = event.visibleRanges[0].start.line;
+                MorsePreviewManager.syncScrollToLine(topVisibleLine);
+            }
+        })
+    );
+        // Sync Editor Scroll for Preview (with fractional line offset)
+    context.subscriptions.push(
+        vscode.window.onDidChangeTextEditorVisibleRanges((event) => {
+            if (event.textEditor.document.languageId === 'morse' && event.visibleRanges.length > 0) {
+                const topRange = event.visibleRanges[0];
+                // Calculate fractional progress through the top visible line
+                const lineLength = event.textEditor.document.lineAt(topRange.start.line).text.length;
+                const fraction = lineLength > 0 ? topRange.start.character / lineLength : 0;
+                MorsePreviewManager.syncScrollToLine(topRange.start.line + fraction);
+            }
+        })
+    );
     const disposable = vscode.commands.registerCommand(
         'morcoder.helloSam',
         () => {
