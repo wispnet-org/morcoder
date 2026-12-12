@@ -94,6 +94,11 @@ function activate(context) {
             }
         }
     }));
+    context.subscriptions.push(vscode.window.onDidChangeTextEditorSelection((event) => {
+        if (event.textEditor.document.languageId === 'morse' && event.selections.length > 0) {
+            preview_1.MorsePreviewManager.syncCursorPosition(event.selections[0].active);
+        }
+    }));
     context.subscriptions.push(vscode.languages.registerCodeActionsProvider("morse", // Make sure this matches the language ID in your package.json
     new quickFix_1.MorseQuickFixProvider(), {
         providedCodeActionKinds: quickFix_1.MorseQuickFixProvider.providedCodeActionKinds
@@ -704,22 +709,23 @@ function getWebviewHtml(content, initialCursor) {
         '            color: var(--vscode-editor-foreground);',
         '            background-color: var(--vscode-editor-background);',
         '            padding: 16px 24px 50vh 24px;',
-        '            line-height: 1.6;',
+        '            line-height: normal;',
         '        }',
         '        .line {',
-        '            padding: 2px 10px;',
-        '            margin: 2px 0;',
-        '            border-left: 3px solid transparent;',
-        '            border-radius: 2px;',
+        '            padding: 0px 10px;',
+        '            margin: 0;',
+        '            line-height: normal;',
+        '            border: 1px solid transparent;',
+        '            border-radius: 0px;',
         '            cursor: pointer;',
         '            font-size: 1.1em;',
-        '            min-height: 1.4em;',
+        '            min-height: 1.1em;',
         '        }',
         '        .line:hover {',
         '            background-color: var(--vscode-list-hoverBackground);',
         '        }',
         '        .line.active {',
-        '            border-left-color: var(--vscode-editorCursor-foreground, #007acc);',
+        '            border-color: var(--vscode-editorCursor-foreground, #007acc);',
         '            background-color: var(--vscode-editor-lineHighlightBackground);',
         '        }',
         '        .word {',
@@ -731,9 +737,6 @@ function getWebviewHtml(content, initialCursor) {
         '            background-color: var(--vscode-editor-selectionHighlightBackground, rgba(100, 150, 250, 0.25));',
         '        }',
         '        .word.active {',
-        '            background-color: var(--vscode-editor-selectionBackground, rgba(0, 122, 204, 0.4));',
-        '            color: var(--vscode-editor-selectionForeground, inherit);',
-        '            outline: 1px solid var(--vscode-editorCursor-foreground, #007acc);',
         '        }',
         '    </style>',
         '</head>',

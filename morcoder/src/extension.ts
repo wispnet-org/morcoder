@@ -97,7 +97,13 @@ export function activate(context: vscode.ExtensionContext) {
     })
     
 );
-
+context.subscriptions.push(
+        vscode.window.onDidChangeTextEditorSelection((event) => {
+            if (event.textEditor.document.languageId === 'morse' && event.selections.length > 0) {
+                MorsePreviewManager.syncCursorPosition(event.selections[0].active);
+            }
+        })
+    );
 context.subscriptions.push(
         vscode.languages.registerCodeActionsProvider(
             "morse", // Make sure this matches the language ID in your package.json
