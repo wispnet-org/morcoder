@@ -59,8 +59,13 @@
         "icon": "$(go-to-file)"
       },
       {
-        "command": "morse.toggleHoverPeek",
-        "title": "Morse: Toggle Hover Peek",
+          "command": "morse.disableHoverPeek",
+        "title": "Morse: Disable Hover Peek",
+        "icon": "$(eye-closed)"
+      },
+      {
+        "command": "morse.enableHoverPeek",
+        "title": "Morse: Enable Hover Peek",
         "icon": "$(eye)"
       },
       {
@@ -82,8 +87,13 @@
         "group": "navigation@2"
       },
       {
-        "command": "morse.toggleHoverPeek",
-        "when": "editorLangId == morse",
+        "command": "morse.enableHoverPeek",
+        "when": "editorLangId == morse && !morcoder.hoverPeekEnabled",
+        "group": "navigation@2"
+      },
+      {
+        "command": "morse.disableHoverPeek",
+        "when": "editorLangId == morse && morcoder.hoverPeekEnabled",
         "group": "navigation@2"
       },
       {
