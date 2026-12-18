@@ -12,6 +12,8 @@ import {
 
 const diagnostics = vscode.languages.createDiagnosticCollection("morcoder");
 
+let hoverPeekEnabled = true;
+
 export function activate(context: vscode.ExtensionContext) {
     console.log('morcoder is now active!');
 
@@ -51,13 +53,16 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(
     vscode.languages.registerHoverProvider("morse", {
         provideHover(document, position) {
+            if (!hoverPeekEnabled) {
+                return undefined;
+            }
             const result = parseMorse(document);
 
             const morseWord = result.words.find(word =>
                 word.range.contains(position)
             );
 
-            if (morseWord) {
+            if (morseWord && hoverPeekEnabled) {
                 const decoded = decodeMorse(morseWord.morse);
 
                 return new vscode.Hover(
@@ -112,6 +117,16 @@ context.subscriptions.push(
                 providedCodeActionKinds: MorseQuickFixProvider.providedCodeActionKinds
             }
         )
+    );
+    context.subscriptions.push(
+        vscode.commands.registerCommand('morse.toggleHoverPeek', () => {
+            hoverPeekEnabled = !hoverPeekEnabled;
+
+            vscode.window.setStatusBarMessage(
+                `Morse Hover Peek: ${hoverPeekEnabled ? 'ON' : 'OFF'}`,
+                2500
+            );
+        })
     );
     context.subscriptions.push(
         vscode.commands.registerCommand('morse.openPreview', () => {

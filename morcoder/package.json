@@ -46,7 +46,7 @@
   "commands": [
     {
       "command": "morcoder.helloSam",
-      "title": "Hello Morse"
+      "title": "Hello Mr. Morse."
     },
     {
         "command": "morse.openPreview",
@@ -55,12 +55,17 @@
       },
       {
         "command": "morse.openSource",
-        "title": "Show Source",
+        "title": "Morse: Show Source",
         "icon": "$(go-to-file)"
       },
       {
+        "command": "morse.toggleHoverPeek",
+        "title": "Morse: Toggle Hover Peek",
+        "icon": "$(eye)"
+      },
+      {
         "command": "morse.toggleScrollSync",
-        "title": "Toggle Preview Scroll Synchronization",
+        "title": "Morse: Toggle Preview Scroll Synchronization",
         "icon": "$(sync)"
       }
     ],
@@ -69,18 +74,23 @@
       {
        "command": "morse.openPreview",
         "when": "editorLangId == morse",
-        "group": "navigation"
+        "group": "navigation@1"
       },
-              {
-          "command": "morse.toggleScrollSync",
-          "when": "activeWebviewPanelId == morsePreview",
-          "group": "navigation@1"
-        },
-        {
-          "command": "morse.openSource",
-          "when": "activeWebviewPanelId == morsePreview",
-          "group": "navigation@2"
-        }
+      {
+        "command": "morse.openSource",
+        "when": "activeWebviewPanelId == morsePreview",
+        "group": "navigation@2"
+      },
+      {
+        "command": "morse.toggleHoverPeek",
+        "when": "editorLangId == morse",
+        "group": "navigation@2"
+      },
+      {
+        "command": "morse.toggleScrollSync",
+        "when": "activeWebviewPanelId == morsePreview",
+        "group": "navigation@1"
+      }
     ]
   }
   },
