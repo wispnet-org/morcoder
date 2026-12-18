@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { parseMorse, MorseWord } from './parser';
-import { morseToCharacter } from './morse';
+import { decodeMorse } from './translator';
 
 export class MorsePreviewManager {
     private static panel: vscode.WebviewPanel | undefined;
@@ -154,11 +154,7 @@ export class MorsePreviewManager {
             const lineWords = linesMap.get(i);
             if (lineWords && lineWords.length > 0) {
                 const wordSpans = lineWords.map((w) => {
-                    const decodedWord = w.morse
-                        .trim()
-                        .split(/\s+/)
-                        .map((code) => morseToCharacter[code] || '?')
-                        .join('');
+                    const decodedWord = decodeMorse(w.morse);
 
                     return `<span class="word" data-line="${i}" data-start="${w.range.start.character}" data-end="${w.range.end.character}">${escapeHtml(decodedWord)}</span>`;
                 }).join(' ');
@@ -219,7 +215,7 @@ function getWebviewHtml(content: string, initialCursor?: vscode.Position): strin
         '        }',
         '        .word {',
         '            padding: 1px 3px;',
-        '            border-radius: 3px;',
+        '            border-radius: 0px;',
         '            transition: background-color 0.1s ease;',
         '        }',
         '        .word:hover {',
@@ -342,6 +338,7 @@ function getWebviewHtml(content: string, initialCursor?: vscode.Position): strin
         '        });',
         '    </script>',
         '</body>',
+        '<!-- Finals are great when you study. -->',
         '</html>'
     ].join('\n');
 }
