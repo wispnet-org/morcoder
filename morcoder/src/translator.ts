@@ -1,11 +1,15 @@
 import { morseToCharacter } from "./morse";
 
 export function decodeMorse(morse: string): string {
-    const characters = morse.trim().split(/\s+/);
-    const translatedCharacters = characters.map(
-    character => morseToCharacter[character] ?? "�"
-);
+    const trimmed = morse.trim();
 
+    if (!trimmed) {
+        return "";
+    }
 
-    return translatedCharacters.join("");
+    const characters = trimmed.split(/\s+/);
+
+    return characters
+        .map(character => morseToCharacter[character] ?? "�")
+        .join("");
 }
