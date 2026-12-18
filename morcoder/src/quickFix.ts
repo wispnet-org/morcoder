@@ -20,7 +20,7 @@ export class MorseQuickFixProvider implements vscode.CodeActionProvider {
                 vscode.CodeActionKind.QuickFix
             );
 
-            // Clean up a trailing space if present so you don't get double spaces
+            // Removes extra spaces between misplaced separators.
             const lineText = document.lineAt(diagnostic.range.start.line).text;
             let deleteRange = diagnostic.range;
             if (lineText[deleteRange.end.character] === " ") {
@@ -34,7 +34,7 @@ export class MorseQuickFixProvider implements vscode.CodeActionProvider {
             fix.edit.delete(document.uri, deleteRange);
             fix.diagnostics = [diagnostic];
             fix.isPreferred = true;
-
+            // Does anybody besides me read this code?
             return fix;
         });
     }
