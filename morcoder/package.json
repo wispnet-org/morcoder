@@ -69,6 +69,11 @@
         "icon": "$(eye)"
       },
       {
+        "command": "morse.copyDecodedText",
+        "title": "Morse: Copy Decoded Text",
+        "icon": "$(copy)"
+      },
+      {
         "command": "morse.toggleScrollSync",
         "title": "Morse: Toggle Preview Scroll Synchronization",
         "icon": "$(sync)"
@@ -95,6 +100,11 @@
         "command": "morse.disableHoverPeek",
         "when": "editorLangId == morse && morcoder.hoverPeekEnabled",
         "group": "navigation@2"
+      },
+      {
+        "command": "morse.copyDecodedText",
+        "when": "activeWebviewPanelId == morsePreview",
+        "group": "navigation@3"
       },
       {
         "command": "morse.toggleScrollSync",

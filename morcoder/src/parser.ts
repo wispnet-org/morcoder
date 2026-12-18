@@ -173,3 +173,4 @@ export function parseMorse(document: vscode.TextDocument): MorseParseResult {
         words
     };
 }
+// 17 now! Only for three days so far :)

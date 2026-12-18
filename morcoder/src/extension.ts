@@ -179,15 +179,11 @@ context.subscriptions.push(
             MorsePreviewManager.toggleScrollSync();
         })
     );
-
-    // Sync Editor Scroll for Preview
     context.subscriptions.push(
-        vscode.window.onDidChangeTextEditorVisibleRanges((event) => {
-            if (event.textEditor.document.languageId === 'morse' && event.visibleRanges.length > 0) {
-                const topVisibleLine = event.visibleRanges[0].start.line;
-                MorsePreviewManager.syncScrollToLine(topVisibleLine);
-            }
-        })
+        vscode.commands.registerCommand(
+            'morse.copyDecodedText',
+            () => MorsePreviewManager.copyDecodedText()
+        )
     );
         // Sync Editor Scroll for Preview (with fractional line offset)
     context.subscriptions.push(

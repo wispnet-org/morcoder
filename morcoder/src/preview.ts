@@ -113,6 +113,57 @@ export class MorsePreviewManager {
         await vscode.window.showTextDocument(doc, vscode.ViewColumn.One);
     }
 
+    public static async copyDecodedText() {
+        if (!this.currentDocumentUri) {
+            vscode.window.showWarningMessage(
+                'No Morse document is currently open.'
+            );
+            return;
+        }
+
+        const document = await vscode.workspace.openTextDocument(
+            this.currentDocumentUri
+        );
+
+        const { words } = parseMorse(document);
+
+        const linesMap = new Map<number, MorseWord[]>();
+
+        for (const word of words) {
+            const lineNum = word.range.start.line;
+
+            if (!linesMap.has(lineNum)) {
+                linesMap.set(lineNum, []);
+            }
+
+            linesMap.get(lineNum)!.push(word);
+        }
+
+        const decodedLines: string[] = [];
+
+        for (let i = 0; i < document.lineCount; i++) {
+            const lineWords = linesMap.get(i);
+
+            if (lineWords && lineWords.length > 0) {
+                const decodedLine = lineWords
+                    .map(word => decodeMorse(word.morse))
+                    .join(' ');
+
+                decodedLines.push(decodedLine);
+            } else {
+                decodedLines.push('');
+            }
+        }
+
+        const decodedText = decodedLines.join('\n');
+
+        await vscode.env.clipboard.writeText(decodedText);
+
+        vscode.window.showInformationMessage(
+            'Decoded text copied to clipboard.'
+        );
+    }
+
     public static syncScrollToLine(line: number) {
         if (!this.panel || !this.scrollSyncEnabled || this.isSyncingFromWebview) {
             return;
@@ -201,13 +252,14 @@ function getWebviewHtml(content: string, initialCursor?: vscode.Position): strin
         '            margin: 0;',
         '            line-height: normal;',
         '            border: 1px solid transparent;',
+        '            border-right: 0px;',
         '            border-radius: 0px;',
         '            cursor: pointer;',
         '            font-size: 1.1em;',
         '            min-height: 1.1em;',
         '        }',
         '        .line:hover {',
-        '            background-color: var(--vscode-list-hoverBackground);',
+        '            background-color: var(--vscode-editor-lineHighlightBackground);',
         '        }',
         '        .line.active {',
         '            border-color: var(--vscode-editorCursor-foreground, #007acc);',
