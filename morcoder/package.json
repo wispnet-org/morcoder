@@ -2,7 +2,7 @@
   "name": "morcoder",
   "displayName": "morcoder",
   "description": "A Morse code syntax highlighter.",
-  "version": "x.x.wip",
+  "version": "0.2.0",
   "publisher": "wispnet",
   "repository": {
     "type": "git",
@@ -22,7 +22,10 @@
   "amateur radio",
   "syntax highlighting",
   "syntax highlighter",
-  "telegraphy"
+  "telegraphy",
+  "code editor",
+  "side-by-side",
+  "language package"
   ],
   "activationEvents": [
     "onLanguage:morse"

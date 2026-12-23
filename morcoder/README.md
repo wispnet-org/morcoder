@@ -1,6 +1,6 @@
 # morcoder
 
-The first extension of its kind, **`morcoder`** is a Visual Studio Code extension that provides syntax highlighting and diagnostics for Morse code files.
+The first extension of its kind, **`morcoder`** is a Visual Studio Code extension that provides syntax highlighting, diagnostics, and side-by-side translation for Morse code files.
 
 ## Features
 
@@ -8,13 +8,12 @@ The first extension of its kind, **`morcoder`** is a Visual Studio Code extensio
 
 #### Functionality
 - Displays translated word on hover.
-- Gives errors for invalid Morse code.
+- Gives side-by-side translation view.
+- Gives errors for invalid Morse code amd non-morse characters.
 - Gives warnings for non-Morse characters.
 
-#### Example:
-Hovering over `.... . .-.. ---` displays `HELLO`.
+![Project Screenshot](images/morcoder-readme-3.png)
 
-Invalid Morse such as `.--.-.---.`, etc. is displayed as `�` in hover-peek translation and is highlighted as an error.
 #### Supported Filetypes
 Recognizes the `.morse`, `.morc`, and `.mor` filetypes as Morse code files.
 #### Recognized Character Set
@@ -31,19 +30,25 @@ Found one? Report it on [GitHub](https://github.com/wispnet-org/morcoder/issues/
 
 ## Release Notes
 
+### 0.2.0
+- Added side-by-side document translation view.
+- Added document translation copying.
+- Added hover-peek toggle.
+- Updated project changelog and readme files.
+
 ### 0.1.1
 
 - Swapped letter-peeking hover functionality for word-peeking hover.
 - Added translator fallback for unknown sequences, translating as `�` instead of not displaying.
 - Added translator tolerance for extra whitespace between Morse characters.
-- Updated project README.
+- Updated project readme.
 
 ### 0.1.0
 
 Initial public release of **`morcoder`**!
 
 ## License
-
+Copyright &copy; 2026 William S. Popovici.  
 morcoder is licensed under the GNU General Public License v3.0 or later.
 See [LICENSE.md](LICENSE.md) for the full license text.
 
