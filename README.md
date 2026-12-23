@@ -1,6 +1,3 @@
-![Static Badge](https://img.shields.io/badge/license-GPLv3-green?style=flat)
-![Static Badge](https://img.shields.io/badge/Visual_Studio_Code-Extension-blue?style=flat)
-
 # morcoder
 
 The first extension of its kind, **`morcoder`** is a Visual Studio Code extension that provides syntax highlighting, diagnostics, and side-by-side translation for Morse code files.
@@ -15,7 +12,7 @@ The first extension of its kind, **`morcoder`** is a Visual Studio Code extensio
 - Gives errors for invalid Morse code amd non-morse characters.
 - Gives warnings for non-Morse characters.
 
-![Project Screenshot](morcoder/images/morcoder-readme-3.png)
+![Project Screenshot](images/morcoder-readme-3.png)
 
 #### Supported Filetypes
 Recognizes the `.morse`, `.morc`, and `.mor` filetypes as Morse code files.
